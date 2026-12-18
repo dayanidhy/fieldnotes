@@ -1,0 +1,192 @@
+.navigation {
+  background: var(--color-paper);
+  border-block-end: var(--border-divider);
+  padding-block-end: var(--section-gap);
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--control-gap);
+  padding: var(--cell-inset) var(--content-inset);
+}
+
+.tagline,
+.groupName {
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  color: var(--color-muted);
+}
+
+.group {
+  margin-block-start: var(--section-gap);
+}
+
+.groupName {
+  padding: 0 var(--content-inset) var(--control-gap);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-block-size: var(--table-row-height);
+  padding: var(--control-gap) var(--content-inset);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.item[aria-disabled] {
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.item[aria-disabled]::after {
+  content: "";
+  margin-inline-start: auto;
+  width: var(--control-gap);
+  border-block-start: 1px solid currentColor;
+}
+
+.item[href]:hover {
+  text-decoration: underline;
+}
+
+.item[aria-current] {
+  background: var(--color-sheet);
+  font-weight: 600;
+}
+
+.item[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-inline-start: 3px solid currentColor;
+}
+
+.item:focus-visible {
+  outline-offset: calc(-1 * (var(--focus-width) + var(--focus-offset)));
+}
+
+.initials,
+.symbol {
+  display: none;
+}
+
+@media (width < 1024px) {
+  .navigation:has([aria-expanded="false"]) {
+    padding-block-end: 0;
+  }
+
+  .group {
+    margin-block-start: var(--cell-inset);
+  }
+}
+
+@media (width >= 1024px) {
+  .navigation {
+    --rail-inset: 20px;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    min-block-size: 100dvh;
+    border-block-end: none;
+    border-inline-end: var(--border-divider);
+  }
+
+  .masthead {
+    padding: var(--rail-inset) 0 0 var(--rail-inset);
+  }
+
+  .groupName,
+  .item {
+    padding-inline: var(--rail-inset);
+  }
+}
+
+@media (1024px <= width < 1280px) {
+  .navigation {
+    container-type: inline-size;
+  }
+
+  .masthead,
+  .item {
+    padding-inline: 0;
+    justify-content: center;
+  }
+
+  .groupName {
+    padding-inline: 0;
+    text-transform: none;
+    text-align: center;
+  }
+
+  .item[aria-disabled]::after {
+    position: absolute;
+    inset-inline-end: var(--text-gap);
+  }
+
+  .initials,
+  .symbol {
+    display: inline;
+  }
+
+  .group + .group {
+    margin-block-start: var(--cell-inset);
+    padding-block-start: var(--cell-inset);
+    border-block-start: var(--border-divider);
+  }
+
+  .brand,
+  .tagline {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* When enlarged text leaves less room than "Project", keep the group
+     names available to assistive technology and in the focus labels. */
+  @container (width < 3.5em) {
+    .groupName {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .label::before {
+      content: attr(data-group) " · " / "";
+    }
+  }
+
+  /* Keep the accessible name in the link even when the label is hidden. */
+  .label {
+    position: absolute;
+    inset-inline-start: 100%;
+    z-index: 1;
+    width: max-content;
+    padding: var(--control-gap) var(--cell-inset);
+    background: var(--color-ink);
+    color: var(--color-sheet);
+    border-radius: var(--radius-control);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .navigation:not([data-dismissed]) .item:is(:hover, :focus-visible) .label {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navigation:not([data-dismissed]) .item:hover:not(:focus-visible) .label {
+    transition: opacity 0s 250ms;
+  }
+}
