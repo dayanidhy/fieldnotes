@@ -1,0 +1,89 @@
+/* Keep the palette available even before a screen uses a given utility. */
+@theme static {
+  --color-paper: #F7F6F1;
+  --color-sheet: #FFFFFF;
+  --color-ink: #202420;
+  --color-graphite: #535D57;
+  --color-rule: #D1D4CC;
+  --color-oxide: #A43C24;
+  --color-pine: #285B47;
+
+  --color-surface: var(--color-sheet);
+  --color-surround: var(--color-paper);
+  --color-muted: var(--color-graphite);
+  --color-focus: var(--color-oxide);
+  --color-exception: var(--color-oxide);
+  --color-checked: var(--color-pine);
+
+  /* Sizes and leading scale with the user's default font size. */
+  --text-page: 1.625rem;
+  --text-page--line-height: 2rem;
+  --text-page--font-weight: 600;
+  --text-section: 1.0625rem;
+  --text-section--line-height: 1.5rem;
+  --text-section--font-weight: 600;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.25rem;
+  --text-body--font-weight: 400;
+  --text-action: var(--text-body);
+  --text-action--line-height: var(--text-body--line-height);
+  --text-action--font-weight: 600;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.125rem;
+  --text-meta--font-weight: 400;
+  --text-label: var(--text-meta);
+  --text-label--line-height: var(--text-meta--line-height);
+  --text-label--font-weight: 500;
+
+  --radius-control: 3px;
+}
+
+@theme inline {
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+}
+
+:root {
+  --navigation-width: 196px;
+  --content-inset: 32px;
+  --section-gap: 24px;
+  --column-gap: 16px;
+  --cell-inset: 12px;
+  --control-gap: 8px;
+  --text-gap: 4px;
+
+  --control-height: 36px;
+  --table-header-height: 36px;
+  --table-row-height: 44px;
+  --table-row-two-line-height: 60px;
+  --review-panel-width: 304px;
+  --comparison-gap: 12px;
+  --drawer-width: 480px;
+  --source-drawer-width: 440px;
+  --dialog-max-width: 520px;
+
+  --border-divider: 1px solid var(--color-rule);
+  --border-control: 1px solid var(--color-graphite);
+  --focus-width: 2px;
+  --focus-offset: 2px;
+}
+
+@media (width < 1280px) {
+  :root {
+    --navigation-width: 64px;
+  }
+}
+
+@media (width < 1024px) {
+  :root {
+    --navigation-width: 0px;
+  }
+}
+
+@media (width < 768px) {
+  :root {
+    --content-inset: 16px;
+    --control-height: 44px;
+    --drawer-width: 100%;
+    --source-drawer-width: 100%;
+  }
+}

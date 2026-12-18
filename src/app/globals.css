@@ -1,1 +1,117 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* Tailwind Preflight supplies border-box sizing, resets and form inheritance. */
+@layer base {
+  html {
+    @apply font-sans;
+    color-scheme: light;
+    font-variant-numeric: lining-nums tabular-nums;
+    accent-color: var(--color-ink);
+  }
+
+  body {
+    @apply text-body;
+    min-block-size: 100dvh;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  h1 {
+    @apply text-page;
+  }
+
+  h2, h3 {
+    @apply text-section;
+  }
+
+  small {
+    @apply text-meta;
+    color: var(--color-muted);
+  }
+
+  label, th {
+    @apply text-label;
+    color: var(--color-muted);
+  }
+
+  strong, b, th {
+    font-weight: 600;
+  }
+
+  a[href] {
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  hr {
+    border-block-start: var(--border-divider);
+  }
+
+  ::selection {
+    color: var(--color-sheet);
+    background-color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline-color: Highlight;
+    }
+  }
+
+  /* Preserve native affordances on checkboxes, radios and special inputs. */
+  button,
+  select,
+  textarea,
+  input:where(:not([type="checkbox"], [type="radio"], [type="range"],
+    [type="file"], [type="color"], [type="hidden"], [type="image"])) {
+    @apply text-body;
+    color: var(--color-ink);
+    min-block-size: var(--control-height);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding: var(--text-gap) var(--cell-inset);
+    background-color: var(--color-surface);
+    border: var(--border-control);
+    border-radius: var(--radius-control);
+  }
+
+  :is(button, input[type="button"], input[type="submit"], input[type="reset"]) {
+    @apply text-action;
+    cursor: pointer;
+  }
+
+  :is(input, textarea)[readonly] {
+    background-color: var(--color-surround);
+    color: var(--color-muted);
+    border-color: var(--color-rule);
+  }
+
+  :is(input, textarea, select)[aria-invalid="true"] {
+    border-color: var(--color-exception);
+  }
+
+  ::placeholder {
+    color: var(--color-muted);
+  }
+
+  :is(button, input, textarea, select):disabled {
+    cursor: not-allowed;
+    background-color: var(--color-surround);
+    color: var(--color-muted);
+    border-color: var(--color-rule);
+  }
+
+  @media (width < 768px) {
+    input, select, textarea {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+  }
+}

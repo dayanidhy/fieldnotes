@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const publicSans = localFont({
+  src: "./fonts/public-sans.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  variable: "--font-public-sans",
+});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -8,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" className={publicSans.variable}>
       <body>{children}</body>
     </html>
   );
